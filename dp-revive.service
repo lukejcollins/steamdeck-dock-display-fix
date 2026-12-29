@@ -1,0 +1,11 @@
+[Unit]
+Description=Power-cycle docked external display after resume (no gamescope restart)
+After=suspend.target
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/sleep 5
+ExecStart=/etc/systemd/system/dp-revive.sh
+
+[Install]
+WantedBy=suspend.target
